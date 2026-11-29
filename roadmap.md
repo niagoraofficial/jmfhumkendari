@@ -26,3 +26,4 @@
 - [x] Re-center the letterhead text so no part of it drifts to the right.
 - [x] Keep “Sulawesi Tenggara” together on one letterhead line.
 - [x] Keep the LoA affiliation row below the author name in preview and exported documents.
+- [x] Show the LoA title as “Surat Penerimaan Artikel” with “Letter of Acceptance” beneath it in preview, print, and export.

@@ -23,6 +23,9 @@ describe("Template dokumen manual", () => {
       />,
     );
     expect(getByRole("heading", { name: title })).toBeInTheDocument();
+    if (type === "loa") {
+      expect(getByText("Letter of Acceptance")).toBeInTheDocument();
+    }
     expect(getByText(/<Judul aman>/)).toBeInTheDocument();
     expect(getByText("Editor Uji")).toBeInTheDocument();
     expect(getByRole("button", { name: "Unduh DOC" })).toBeInTheDocument();

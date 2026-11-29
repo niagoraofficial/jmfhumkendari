@@ -48,6 +48,7 @@ export function LoaExportLetter({
   doi,
   revoked = false,
   heading = "SURAT PENERIMAAN ARTIKEL",
+  subheading = "Letter of Acceptance",
   statement,
   questions = [],
 }: {
@@ -63,9 +64,12 @@ export function LoaExportLetter({
   doi: string;
   revoked?: boolean;
   heading?: string;
+  subheading?: string;
   statement?: string;
   questions?: string[];
 }) {
+  const showSubheading =
+    Boolean(subheading.trim()) && !heading.toLowerCase().includes("letter of acceptance");
   return (
     <div
       className="journal-export-document"
@@ -79,7 +83,20 @@ export function LoaExportLetter({
       <style>{`.journal-export-document, .journal-export-document * { font-family: "Times New Roman", Times, serif !important; font-size: 11px !important; line-height: 1.4 !important; } .journal-export-document h1, .journal-export-document h2, .journal-export-document h3, .journal-export-document h4, .journal-export-document h5, .journal-export-document h6 { font-size: 12px !important; line-height: 1.25 !important; }`}</style>
       <div style={{ position: "relative" }}>
         <header style={{ textAlign: "center", marginBottom: "1.1rem" }}>
-          <h3 style={{ fontSize: "12px", fontWeight: 700, marginBottom: "0.35rem" }}>{heading}</h3>
+          <h3
+            style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              marginBottom: showSubheading ? "0.12rem" : "0.35rem",
+            }}
+          >
+            {heading}
+          </h3>
+          {showSubheading && (
+            <p style={{ fontWeight: 700, fontStyle: "italic", marginBottom: "0.35rem" }}>
+              {subheading}
+            </p>
+          )}
           <p style={{ fontWeight: 700, textDecoration: "underline" }}>Nomor : {number}</p>
           {revoked && (
             <p style={{ color: "#a50000", fontWeight: 700, marginTop: "0.45rem" }}>DICABUT</p>
