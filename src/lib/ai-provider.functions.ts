@@ -26,16 +26,18 @@ async function resolve(context: Context, input: z.infer<typeof connection>) {
   const api = await import("./ai-provider.server");
   const base = api.providerBase(input.base);
   let key = input.key;
+  let saved: { base_url: string; selected_model: string; status: string } | null = null;
   if (input.id) {
     const { data, error } = await context.supabase
       .from("ai_providers")
-      .select("base_url")
+      .select("base_url,selected_model,status")
       .eq("id", input.id)
       .single();
     if (error || !data) throw new Error("Penyedia tidak ditemukan.");
+    saved = data;
     if (!key && data.base_url.replace(/\/+$/, "") === base) key = await api.readKey(input.id, base);
   }
-  return { api, base, key };
+  return { api, base, key, saved };
 }
 export const detectModels = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -55,8 +57,11 @@ export const saveProvider = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ context, data }) => {
-    const { api, base, key } = await resolve(context, data);
-    if (!(await api.modelList(base, key)).includes(data.model))
+    const { api, base, key, saved } = await resolve(context, data);
+    const sameConnection = saved && saved.base_url.replace(/\/+$/, "") === base &&
+      saved.selected_model === data.model && !data.key;
+    const activating = saved?.status !== "Active" && data.status === "Active";
+    if ((!sameConnection || activating) && !(await api.modelList(base, key)).includes(data.model))
       throw new Error("Model yang dipilih sudah tidak tersedia.");
     const id = data.id ?? crypto.randomUUID();
     if (data.key) await api.writeKey(id, base, key);
@@ -197,7 +202,7 @@ export const deleteProvider = createServerFn({ method: "POST" })
     await authorize(context);
     const { data: row } = await context.supabase
       .from("ai_providers")
-      .select("base_url")
+      .select("base_url,selected_model,status")
       .eq("id", data.id)
       .single();
     if (!row) throw new Error("Penyedia tidak ditemukan.");
