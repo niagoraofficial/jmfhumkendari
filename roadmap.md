@@ -21,3 +21,6 @@
 - [x] Confirm signed-in mobile workspace opens without horizontal overflow using a verified test session.
 - [x] Repair and verify first-open session handling, direct workspace access, sign-in URLs, and recoverable route errors.
 - [x] Recheck the recurring load error: the preview server had restarted; after refresh, signed-in workspace and all six public/protected route cases loaded or recovered correctly.
+- [x] Enlarge the letterhead logo so it balances the heading text.
+- [ ] Tighten letterhead spacing so the header has no large empty areas (right of the text and below the rule).
+- [ ] Re-center the letterhead text so no part of it drifts to the right.

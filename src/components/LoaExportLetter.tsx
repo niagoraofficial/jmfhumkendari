@@ -74,12 +74,11 @@ export function LoaExportLetter({
         fontFamily: '"Times New Roman", Times, serif',
         fontSize: "11px",
         lineHeight: 1.18,
-        paddingTop: "2.5rem",
       }}
     >
       <style>{`.journal-export-document, .journal-export-document * { font-family: "Times New Roman", Times, serif !important; font-size: 11px !important; line-height: 1.4 !important; } .journal-export-document h1, .journal-export-document h2, .journal-export-document h3, .journal-export-document h4, .journal-export-document h5, .journal-export-document h6 { font-size: 12px !important; line-height: 1.25 !important; }`}</style>
       <div style={{ position: "relative" }}>
-        <header style={{ textAlign: "center", marginBottom: "1.65rem" }}>
+        <header style={{ textAlign: "center", marginBottom: "1.1rem" }}>
           <h3 style={{ fontSize: "12px", fontWeight: 700, marginBottom: "0.35rem" }}>{heading}</h3>
           <p style={{ fontWeight: 700, textDecoration: "underline" }}>Nomor : {number}</p>
           {revoked && (

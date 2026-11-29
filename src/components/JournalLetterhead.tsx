@@ -90,35 +90,46 @@ export function JournalLetterhead({ journal, settings = [] }: { journal?: Journa
 
   if (!journal) return null;
 
-  const details = [
-    journal.publisher,
-    journal.address,
+  const identity = [journal.publisher, journal.address].filter(
+    (item): item is string => Boolean(item?.trim()),
+  );
+  const website = journal.website?.trim()
+    ? journal.website.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "")
+    : "";
+  const contact = [
     journal.email ? `Email: ${journal.email}` : "",
-    journal.website ? `Website: ${journal.website}` : "",
+    website ? `Website: ${website}` : "",
     journal.e_issn ? `E-ISSN: ${journal.e_issn}` : "",
     journal.p_issn ? `P-ISSN: ${journal.p_issn}` : "",
   ].filter((item): item is string => Boolean(item?.trim()));
 
   return (
     <header
-      className="print-document mb-4 bg-white px-6 py-5 text-black"
+      className="print-document mb-2 bg-white px-6 py-4 text-black"
       style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: "11px", lineHeight: 1.4 }}
       aria-label={`Kop surat ${journal.name}`}
     >
-      <style>{`.journal-letterhead-grid{display:grid;grid-template-columns:clamp(64px,18%,132px) minmax(0,1fr) clamp(64px,18%,132px);align-items:center;gap:12px}.journal-letterhead-logo{width:100%;min-height:64px;display:flex;align-items:center;justify-content:center}.journal-letterhead-logo img{width:100%;height:64px;max-width:132px;max-height:76px;object-fit:contain}.journal-letterhead-details{text-align:center}.journal-letterhead-spacer{min-width:0}@media(max-width:640px){.journal-letterhead-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px}.journal-letterhead-logo{width:min(60%,160px);min-height:0}.journal-letterhead-logo img{height:auto;max-height:64px}.journal-letterhead-details{width:100%}.journal-letterhead-spacer{display:none}}`}</style>
+      <style>{`.journal-letterhead-grid{display:grid;grid-template-columns:clamp(150px,30%,232px) minmax(0,1fr) clamp(150px,30%,232px);align-items:center;gap:14px}.journal-letterhead-logo{width:100%;min-height:112px;display:flex;align-items:center;justify-content:center}.journal-letterhead-logo img{width:100%;height:112px;max-width:228px;max-height:124px;object-fit:contain}.journal-letterhead-details{text-align:center}.journal-letterhead-spacer{min-width:0}.journal-letterhead-contact{text-align:center;font-size:11px;line-height:1.45;margin-top:6px;overflow-wrap:break-word}.journal-letterhead-contact span{white-space:nowrap}@media(max-width:640px){.journal-letterhead-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px}.journal-letterhead-logo{width:min(78%,240px);min-height:0}.journal-letterhead-logo img{height:auto;max-height:104px}.journal-letterhead-details{width:100%}.journal-letterhead-spacer{display:none}}`}</style>
       <div className="journal-letterhead-grid">
         <div className="journal-letterhead-logo">
           {logoUrl && <img src={logoUrl} alt={`Logo ${journal.name}`} />}
         </div>
         <div className="journal-letterhead-details">
           <h2 style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", margin: 0 }}>{journal.name}</h2>
-          {details.map((detail, index) => (
+          {identity.map((detail, index) => (
             <p key={index} style={{ fontSize: "11px", margin: "2px 0", whiteSpace: "pre-wrap" }}>{detail}</p>
           ))}
         </div>
         <div className="journal-letterhead-spacer" aria-hidden="true" />
       </div>
-      <div style={{ borderTop: "3px double #111", marginTop: "12px" }} />
+      {contact.length > 0 && (
+        <p className="journal-letterhead-contact">
+          {contact.map((detail, index) => (
+            <span key={index}>{index > 0 && <span>{`  \u2022  `}</span>}{detail}</span>
+          ))}
+        </p>
+      )}
+      <div style={{ borderTop: "3px double #111", marginTop: "8px" }} />
     </header>
   );
 }
