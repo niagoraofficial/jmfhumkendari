@@ -148,7 +148,7 @@ export const draftFromProvider = createServerFn({ method: "POST" })
           }),
         },
       ],
-    });
+    }, "review");
     const parsed = z
       .object({
         choices: z
