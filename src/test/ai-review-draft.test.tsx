@@ -110,6 +110,7 @@ it("mengirim pertanyaan template aktif dan menyimpan hasil yang tampil pada eksp
 
   const result = await draftFromProvider(request);
   expect(result.itemCount).toBe(2);
+  expect(mocks.providerRequest.mock.calls[0]?.[4]).toBe("review");
   const payload = mocks.providerRequest.mock.calls[0]?.[3];
   expect(JSON.parse(payload.messages[1].content).questions).toEqual(
     questions.map((question, index) => ({ number: index + 1, question })),

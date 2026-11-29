@@ -140,11 +140,17 @@ export async function providerRequest(
   key: string,
   route: "models" | "chat/completions",
   body?: object,
+  purpose?: "review",
 ) {
   const url = providerBase(base);
   const requestKey = key;
   if (!requestKey) throw new Error("API key belum diisi. Masukkan API key penyedia terlebih dahulu.");
 
+  const timeoutMs = purpose === "review" ? 180_000 : body ? 60_000 : 12_000;
+  const signal = AbortSignal.timeout(timeoutMs);
+  const transportError = () => signal.aborted
+    ? new Error(`Waktu tunggu aplikasi habis setelah ${timeoutMs / 1000} detik saat menunggu respons penyedia.`)
+    : new Error("Server aplikasi gagal terhubung ke penyedia AI. Periksa Base URL dan koneksi penyedia.");
   const response = await fetch(url + "/" + route, {
     method: body ? "POST" : "GET",
     headers: {
@@ -153,12 +159,14 @@ export async function providerRequest(
     },
     redirect: "error",
     cache: "no-store",
-    signal: AbortSignal.timeout(body ? 60000 : 12000),
+    signal,
     ...(body ? { body: JSON.stringify(body) } : {}),
   }).catch(() => {
-    throw new Error("Penyedia tidak dapat dijangkau atau waktu koneksi habis.");
+    throw transportError();
   });
   if (!response.ok) {
+    if ([408, 504, 524].includes(response.status))
+      throw new Error(`Penyedia atau gateway menghentikan permintaan karena batas waktunya (HTTP ${response.status}).`);
     const reason = await providerReason(response, requestKey);
     const detail = reason ? " Pesan penyedia: " + reason : "";
     if ([401, 403].includes(response.status))
@@ -172,7 +180,8 @@ export async function providerRequest(
         detail,
     );
   }
-  return response.json().catch(() => {
+  return response.json().catch((error: unknown) => {
+    if (signal.aborted || error instanceof TypeError) throw transportError();
     throw new Error("Penyedia mengembalikan respons yang tidak valid.");
   });
 }

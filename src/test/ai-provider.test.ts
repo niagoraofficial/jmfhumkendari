@@ -29,6 +29,34 @@ afterEach(() => {
   objects.clear();
 });
 describe("Konfigurasi AI", () => {
+  it("memberi review 180 detik dan mengenali timeout saat membaca isi respons", async () => {
+    const controller = new AbortController();
+    const deadline = vi.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true,
+      json: async () => {
+        controller.abort();
+        throw controller.signal.reason;
+      },
+    })));
+    try {
+      await expect(providerRequest("https://api.openai.com/v1", "key", "chat/completions", {}, "review"))
+        .rejects.toThrow("180 detik");
+      expect(deadline).toHaveBeenCalledWith(180_000);
+    } finally {
+      deadline.mockRestore();
+    }
+  });
+  it("membedakan timeout gateway dari gangguan koneksi server", async () => {
+    const request = vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 504 }))
+      .mockRejectedValueOnce(new TypeError("fetch failed"));
+    vi.stubGlobal("fetch", request);
+    const review = () => providerRequest("https://api.openai.com/v1", "key", "chat/completions", {}, "review");
+    await expect(review()).rejects.toThrow("HTTP 504");
+    await expect(review()).rejects.toThrow("gagal terhubung");
+    expect(request).toHaveBeenCalledTimes(2);
+  });
   it("mengambil dan mengurutkan model dari penyedia", async () => {
     const request = vi
       .fn()
