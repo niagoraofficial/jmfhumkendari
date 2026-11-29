@@ -35,4 +35,4 @@ use the editor.
 - Keep shared journal records behind explicit role-based policies; bind file changes to owners, with editor/admin access only where team workflows require it.
 - Share session-result handling between sign-in and the protected gate: absent/expired sessions return to sign-in, transient transport errors retry, and only verified users can enter the workspace.
 - Keep /auth as a compatibility redirect to the canonical sign-in page and share route recovery boundaries across root, router defaults, and loader routes so initial-load failures remain recoverable.
-- Validate the browser's managed Cloud variables before production builds; server-only bindings cannot repair a browser bundle published without its public configuration.
+- Supply build-only public Cloud connection defaults and validate the resolved browser defines before production builds; hosting may omit VITE variables, and server-only bindings cannot repair a browser bundle without public configuration. Never include privileged keys in these defaults.
