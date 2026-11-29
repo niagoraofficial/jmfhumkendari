@@ -105,7 +105,7 @@ export function JournalLetterhead({ journal, settings = [] }: { journal?: Journa
       style={{ fontFamily: '"Times New Roman", Times, serif', fontSize: "11px", lineHeight: 1.4 }}
       aria-label={`Kop surat ${journal.name}`}
     >
-      <style>{`.journal-letterhead-grid{display:grid;grid-template-columns:minmax(72px,26%) minmax(0,1fr);align-items:center;gap:12px}.journal-letterhead-logo{width:100%;min-height:84px;display:flex;align-items:center;justify-content:center}.journal-letterhead-logo img{width:100%;height:84px;max-width:192px;max-height:100px;object-fit:contain}.journal-letterhead-details{text-align:center}@media(max-width:640px){.journal-letterhead-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px}.journal-letterhead-logo{width:min(68%,200px);min-height:0}.journal-letterhead-logo img{height:auto;max-height:84px}.journal-letterhead-details{width:100%}}`}</style>
+      <style>{`.journal-letterhead-grid{display:grid;grid-template-columns:clamp(64px,18%,132px) minmax(0,1fr) clamp(64px,18%,132px);align-items:center;gap:12px}.journal-letterhead-logo{width:100%;min-height:64px;display:flex;align-items:center;justify-content:center}.journal-letterhead-logo img{width:100%;height:64px;max-width:132px;max-height:76px;object-fit:contain}.journal-letterhead-details{text-align:center}.journal-letterhead-spacer{min-width:0}@media(max-width:640px){.journal-letterhead-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px}.journal-letterhead-logo{width:min(60%,160px);min-height:0}.journal-letterhead-logo img{height:auto;max-height:64px}.journal-letterhead-details{width:100%}.journal-letterhead-spacer{display:none}}`}</style>
       <div className="journal-letterhead-grid">
         <div className="journal-letterhead-logo">
           {logoUrl && <img src={logoUrl} alt={`Logo ${journal.name}`} />}
@@ -116,6 +116,7 @@ export function JournalLetterhead({ journal, settings = [] }: { journal?: Journa
             <p key={index} style={{ fontSize: "11px", margin: "2px 0", whiteSpace: "pre-wrap" }}>{detail}</p>
           ))}
         </div>
+        <div className="journal-letterhead-spacer" aria-hidden="true" />
       </div>
       <div style={{ borderTop: "3px double #111", marginTop: "12px" }} />
     </header>
