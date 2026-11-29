@@ -26,7 +26,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => {
   } as unknown as typeof actual;
 });
 
-import { HomePage } from "@/routes/index";
+import { HomePage } from "@/components/HomeEntryPoint";
 
 function renderHome() {
   return render(
