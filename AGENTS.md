@@ -33,3 +33,5 @@ use the editor.
 - Resolve private journal logos through the shared document-branding module so headers, watermarks, Word exports, and print output use one source.
 - Keep journal data in Cloud with row-level access checks; allow public access only to token-scoped document verification and keep uploaded files private, because the imported API exposed all records without authentication.
 - Keep shared journal records behind explicit role-based policies; bind file changes to owners, with editor/admin access only where team workflows require it.
+- Share session-result handling between sign-in and the protected gate: absent/expired sessions return to sign-in, transient transport errors retry, and only verified users can enter the workspace.
+- Keep /auth as a compatibility redirect to the canonical sign-in page and share route recovery boundaries across root, router defaults, and loader routes so initial-load failures remain recoverable.

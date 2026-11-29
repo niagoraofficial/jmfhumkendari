@@ -19,3 +19,4 @@
 - [x] Polish desktop workspace and document-preview appearance.
 - [x] Center the letterhead text on the page while keeping the logo modest and left-placed.
 - [ ] Confirm signed-in mobile layout; the current account cannot be matched after the preview session expired.
+- [x] Repair and verify first-open session handling, direct workspace access, sign-in URLs, and recoverable route errors.

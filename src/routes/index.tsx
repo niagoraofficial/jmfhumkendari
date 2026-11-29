@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { readSessionUser } from "@/lib/session-user";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,10 +32,15 @@ function SignInPage() {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getUser().then(({ data }) => {
+    void readSessionUser(() => supabase.auth.getUser()).then((user) => {
       if (!active) return;
-      if (data.user) void navigate({ to: "/workspace", replace: true });
-      setChecking(false);
+      if (user) void navigate({ to: "/workspace", replace: true }).catch(() => {
+        if (active) setMessage("Ruang kerja belum dapat dibuka. Silakan coba masuk kembali.");
+      });
+    }).catch(() => {
+      if (active) setMessage("Sesi belum dapat diperiksa. Periksa koneksi, lalu masuk kembali.");
+    }).finally(() => {
+      if (active) setChecking(false);
     });
     return () => { active = false; };
   }, [navigate]);

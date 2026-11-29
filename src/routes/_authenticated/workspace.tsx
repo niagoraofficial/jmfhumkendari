@@ -3,9 +3,12 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { JournalDesk } from "@/components/JournalDesk";
 import { journalWorkspaceQueryOptions } from "@/lib/journal.functions";
+import { RouteError, RouteNotFound } from "@/components/RouteFeedback";
 
 export const Route = createFileRoute("/_authenticated/workspace")({
   loader: ({ context }) => context.queryClient.ensureQueryData(journalWorkspaceQueryOptions()),
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
   head: () => ({
     meta: [
       { title: "Ruang kerja editorial | Legal Advice JM" },

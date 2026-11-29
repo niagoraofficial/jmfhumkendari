@@ -14,4 +14,16 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("keeps the Cloud sign-in entry /auth available", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/auth").at(-1)?.routeId).toBe("/auth");
+  });
+
+  it("matches direct workspace opens under the protected layout", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const ids = router.matchRoutes("/workspace").map((match) => match.routeId);
+    expect(ids).toContain("/_authenticated");
+    expect(ids.at(-1)).toBe("/_authenticated/workspace");
+  });
 });

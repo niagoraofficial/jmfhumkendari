@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { verifyPublicDocument } from "@/lib/verification.functions";
 import type { Json } from "@/integrations/supabase/types";
+import { RouteError, RouteNotFound } from "@/components/RouteFeedback";
 
 const publicVerification = (token: string) => queryOptions({
   queryKey: ["public-verification", token],
@@ -26,6 +27,8 @@ const verificationFields: { label: string; key: string }[] = [
 
 export const Route = createFileRoute("/verify/$token")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(publicVerification(params.token)),
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
   head: () => ({
     meta: [
       { title: "Verifikasi dokumen | Legal Advice JM" },
