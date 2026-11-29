@@ -132,7 +132,7 @@ export const verifyPublicDocument = createServerFn({ method: "GET" })
           articleTitle: article?.title ?? "Article",
           authors: article ? getFirstAuthor(article.authors).name : null,
           issueDate: reviewDocumentDate(review.items, review.created_at),
-          signatoryName: review.reviewer_name,
+          signatoryName: reviewSignatureLabels[token.kind],
           signatoryRole: reviewSignatureLabels[token.kind],
           status: review.status === "Revoked" ? "REVOKED" : "VERIFIED REVIEW REPORT",
         });

@@ -2036,7 +2036,7 @@ export function JournalDesk({ data }: { data: JournalWorkspaceData }) {
               id={getRowId(previewRow)}
               filename={getRowId(previewRow)}
               signingRole={reviewSignatureLabels[reviewSignatureRole(previewRow["reviewer_type"])]}
-              signer={valueAsText(previewRow["reviewer_name"])}
+              signer={reviewSignatureLabels[reviewSignatureRole(previewRow["reviewer_type"])]}
               draft={!reviewCanBeVerified(previewRow["status"]) || !previewRow["reviewer_name"]}
             >
               <PeerReviewExportForm

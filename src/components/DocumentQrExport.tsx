@@ -170,7 +170,7 @@ export function DocumentQrExport({
                 />
               </a>
             )}
-            <p>{signer}</p>
+            {kind !== "review" && <p>{signer}</p>}
             {draft && <p>DRAF · Belum disahkan</p>}
           </footer>
           {afterSignature}
