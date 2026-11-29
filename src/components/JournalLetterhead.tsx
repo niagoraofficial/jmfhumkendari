@@ -90,9 +90,13 @@ export function JournalLetterhead({ journal, settings = [] }: { journal?: Journa
 
   if (!journal) return null;
 
-  const identity = [journal.publisher, journal.address].filter(
-    (item): item is string => Boolean(item?.trim()),
-  );
+  const identity = [journal.publisher, journal.address]
+    .filter((item): item is string => Boolean(item?.trim()))
+    .map((detail) =>
+      detail.replace(/\bSulawesi\s+Tenggara\b/gi, (province) =>
+        province.replace(/\s+/, "\u00A0"),
+      ),
+    );
   const website = journal.website?.trim()
     ? journal.website.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "")
     : "";

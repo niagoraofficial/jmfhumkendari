@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
   defaultTemplateTypes,
@@ -28,6 +28,37 @@ describe("Template dokumen manual", () => {
     expect(getByRole("button", { name: "Unduh DOC" })).toBeInTheDocument();
     expect(getByRole("button", { name: "Cetak / simpan PDF" })).toBeInTheDocument();
   });
+});
+
+it("menyertakan baris afiliasi setelah nama penulis pada LoA, baik kosong maupun terisi", () => {
+  const { getByRole, getByText, rerender } = render(
+    <ManualTemplateDocument
+      type="loa"
+      journalName="Jurnal Uji"
+      values={{ detail0: "Artikel Uji", detail1: "Penulis Uji", affiliation: "" }}
+    />,
+  );
+  const table = getByRole("table", { name: "Identitas artikel" });
+  expect(within(table).getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual([
+    "Judul Artikel",
+    "Nama Penulis",
+    "Afiliasi",
+  ]);
+  expect(within(table).getByRole("rowheader", { name: "Afiliasi" }).closest("tr"))
+    .toHaveTextContent("—");
+
+  rerender(
+    <ManualTemplateDocument
+      type="loa"
+      journalName="Jurnal Uji"
+      values={{
+        detail0: "Artikel Uji",
+        detail1: "Penulis Uji",
+        affiliation: "Fakultas Hukum UMK",
+      }}
+    />,
+  );
+  expect(getByText("Fakultas Hukum UMK")).toBeInTheDocument();
 });
 
 it("menampilkan pertanyaan tersimpan dan kolom penilaian pada template LoA", () => {

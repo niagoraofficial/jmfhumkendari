@@ -102,12 +102,12 @@ export function LoaExportLetter({
             ["Judul Artikel", title] as [string, string],
             ...(authorDetails.length
               ? authorDetails.flatMap((author, index) => [
-                  [`Penulis ${index + 1}`, author.name || "—"] as [string, string],
+                  [`Nama Penulis ${index + 1}`, author.name || "—"] as [string, string],
                   [`Afiliasi ${index + 1}`, author.affiliation.trim() || "—"] as [string, string],
                 ])
               : [
-                  ["Ditulis oleh", authors] as [string, string],
-                  ...(affiliations.trim() ? [["Afiliasi", affiliations] as [string, string]] : []),
+                  ["Nama Penulis", authors] as [string, string],
+                  ["Afiliasi", affiliations] as [string, string],
                 ]),
           ]}
         />

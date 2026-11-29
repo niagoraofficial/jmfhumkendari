@@ -24,3 +24,5 @@
 - [x] Enlarge the letterhead logo so it balances the heading text.
 - [x] Tighten letterhead spacing so the header has no large empty areas (right of the text and below the rule).
 - [x] Re-center the letterhead text so no part of it drifts to the right.
+- [x] Keep “Sulawesi Tenggara” together on one letterhead line.
+- [x] Keep the LoA affiliation row below the author name in preview and exported documents.
