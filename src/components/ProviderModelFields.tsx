@@ -10,11 +10,11 @@ type Props = {
   apiKey: string;
   model: string;
   onKey: (key: string) => void;
-  onBase: (base: string) => void;
+  savedBase?: string;
   onModel: (model: string) => void;
 };
 
-export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }: Props) {
+export function ProviderModelFields({ id, base, savedBase, apiKey, model, onKey, onModel }: Props) {
   const [attempt, setAttempt] = useState(0);
   const [typing, setTyping] = useState(false);
   const [result, setResult] = useState<{ models: string[]; message: string }>({
@@ -52,6 +52,15 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }:
       message: typing ? "Selesai mengetik, pindah dari kolom API key untuk mendeteksi model." : "",
     });
     if (!base.startsWith("https://") || typing) return;
+    const usingSavedConnection = id && base === savedBase && !apiKey;
+    if (usingSavedConnection && attempt === 0) {
+      setResult({ models: [], message: "Model tersimpan ditampilkan. Pilih Deteksi ulang model untuk melihat pilihan lain." });
+      return;
+    }
+    if (!apiKey && !usingSavedConnection) {
+      setResult({ models: [], message: "Masukkan API key untuk mendeteksi model di alamat ini." });
+      return;
+    }
     const timer = setTimeout(async () => {
       setResult({ models: [], message: "Menghubungi penyedia…" });
       try {
@@ -69,7 +78,7 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }:
       current = false;
       clearTimeout(timer);
     };
-  }, [base, apiKey, id, attempt, typing]);
+  }, [base, savedBase, apiKey, id, attempt, typing]);
   return (
     <div className="space-y-3 sm:col-span-2">
       <Label htmlFor="provider-key">API key</Label>
@@ -80,9 +89,9 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }:
         spellCheck={false}
         value={apiKey}
         placeholder={
-          id
+          id && base === savedBase
               ? "Kosongkan untuk menggunakan kunci tersimpan"
-              : "Masukkan kunci jika diperlukan"
+              : "Masukkan API key penyedia"
         }
         onChange={(e) => {
           setTyping(true);
@@ -90,7 +99,7 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }:
         }}
         onBlur={() => setTyping(false)}
       />
-      {id && !apiKey && (
+      {id && base === savedBase && !apiKey && (
         <p className="text-sm text-muted-foreground">
           API key tersimpan aman dan tetap dipakai. Isi kolom ini hanya jika ingin menggantinya.
         </p>
