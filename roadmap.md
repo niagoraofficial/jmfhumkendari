@@ -17,4 +17,5 @@
 - [x] Keep the letterhead logo smaller and balanced against the heading text.
 - [x] Use the provided Logo KoP file in the journal upload and watermark flow.
 - [x] Polish desktop workspace and document-preview appearance.
+- [x] Center the letterhead text on the page while keeping the logo modest and left-placed.
 - [ ] Confirm signed-in mobile layout; the current account cannot be matched after the preview session expired.
