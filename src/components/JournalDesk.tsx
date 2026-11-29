@@ -661,7 +661,7 @@ function initialValues(page: PageKey, data: JournalWorkspaceData, row?: DisplayR
   if (page === "ai-settings") {
     values["base_url"] ||= "";
     values["selected_model"] = typeof row?.["selected_model"] === "string" ? row["selected_model"] : "";
-    values["status"] ||= "Inactive";
+    values["status"] ||= "Active";
   }
   if (page === "settings") {
     for (const key of Object.keys(settings)) values[key] ||= settings[key as keyof typeof settings];
@@ -1743,7 +1743,6 @@ export function JournalDesk({ data }: { data: JournalWorkspaceData }) {
                       value={formValues[field.key] ?? ""}
                       onChange={(event) => {
                         const value = event.target.value;
-                        if (field.key === "base_url") setApiKey("");
                         setFormValues(current => ({ ...current, [field.key]: value, ...(field.key === "base_url" ? {selected_model:""} : {}) }));
                       }}
                       placeholder={field.placeholder}

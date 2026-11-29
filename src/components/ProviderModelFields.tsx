@@ -90,16 +90,21 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }:
         }}
         onBlur={() => setTyping(false)}
       />
+      {id && !apiKey && (
+        <p className="text-sm text-muted-foreground">
+          API key tersimpan aman dan tetap dipakai. Isi kolom ini hanya jika ingin menggantinya.
+        </p>
+      )}
       <Label htmlFor="provider-model">Model penyedia</Label>
       <select
         required
         id="provider-model"
         className="w-full rounded-md border bg-background p-2 text-sm"
-        value={result.models.includes(model) ? model : ""}
+        value={model}
         onChange={(e) => onModel(e.target.value)}
       >
         <option value="">Pilih model</option>
-        {result.models.map((m) => (
+        {(model && !result.models.includes(model) ? [model, ...result.models] : result.models).map((m) => (
           <option key={m} value={m}>
             {m}
           </option>
@@ -114,7 +119,7 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }:
       <Button
         type="button"
         variant="outline"
-        disabled={testing || !result.models.includes(model)}
+        disabled={testing || !model}
         onClick={() => void testModel()}
       >
         {testing ? "Menguji…" : "Uji model"}
