@@ -31,3 +31,4 @@
 - [x] Verify each author's affiliation appears in the LoA preview and export.
 - [x] Confirm Lovable Database is enabled and connected for this project.
 - [x] Remove the favicon file and its root metadata reference.
+- [x] Recheck the workspace page load failure: the current preview and three signed-in direct-load/reload checks all succeeded without runtime or server errors; no app-code fault was reproduced.
