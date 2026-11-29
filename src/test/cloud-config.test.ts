@@ -10,9 +10,7 @@ describe("Cloud publish configuration", () => {
     const result = hook.call({} as never, {}, { command: "build", mode: "production" });
     expect(result).toEqual({ define: {
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify("https://c--ffe61cba-5901-425d-9f9b-688ca5f884ad-prod.lovable.cloud"),
-      "import.meta.env['VITE_SUPABASE_URL']": JSON.stringify("https://c--ffe61cba-5901-425d-9f9b-688ca5f884ad-prod.lovable.cloud"),
       "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify("sb_publishable_NgM8Ff5lx3MIismUolHPhQ_18EP_4qx"),
-      "import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY']": JSON.stringify("sb_publishable_NgM8Ff5lx3MIismUolHPhQ_18EP_4qx"),
     } });
   });
   it("rejects a missing VITE_SUPABASE_URL even when the server URL exists", () => {

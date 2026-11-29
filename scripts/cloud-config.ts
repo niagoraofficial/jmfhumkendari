@@ -25,16 +25,15 @@ export function cloudConfigGuard(): Plugin {
     config() {
       // Hosting may omit VITE_* during publish. These are public, not server credentials.
       return {
-        define: Object.fromEntries(Object.entries(cloudPublicConfig).flatMap(([name, value]) => [
-          [`import.meta.env.${name}`, JSON.stringify(value)],
-          [`import.meta.env['${name}']`, JSON.stringify(value)],
+        define: Object.fromEntries(Object.entries(cloudPublicConfig).map(([name, value]) => [
+          `import.meta.env.${name}`, JSON.stringify(value),
         ])),
       };
     },
     configResolved(config) {
       const browserEnv: Record<string, unknown> = { ...config.env };
       for (const name of requiredPublicVariables) {
-        const defined = config.define[`import.meta.env.${name}`];
+        const defined = config.define?.[`import.meta.env.${name}`];
         if (typeof defined === "string") {
           browserEnv[name] = JSON.parse(defined) as unknown;
         }

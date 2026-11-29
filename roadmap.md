@@ -34,5 +34,6 @@
 - [x] Recheck the workspace page load failure: the current preview and three signed-in direct-load/reload checks all succeeded without runtime or server errors; no app-code fault was reproduced.
 - [x] Make the sign-in page the site home: opening the site always shows login first even when an old session exists, with a button to enter the workspace.
 - [x] Repair the missing backend connection variables reported in the browser console.
-- [ ] Rebind Cloud configuration, prevent publishing without browser connection variables, and verify home/workspace loading with a real test session.
-- [ ] Republish the repaired configuration to the custom-domain site; waiting for permission to publish.
+- [x] Rebind Cloud configuration, include verified public connection defaults in production builds, prevent missing browser configuration, and verify home/workspace loading with a real test session (three reloads, 59 passing tests).
+- [ ] Republish the repaired configuration to the custom-domain site; approved and requested, awaiting the hosting deployment and live verification.
+- [x] Resolve publishing build blockers: remove invalid bracketed Vite define keys, guard optional config.define, and confirm the latest automatic build succeeds.
