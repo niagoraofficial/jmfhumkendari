@@ -230,6 +230,12 @@ export const updatePersonnel = createServerFn({ method: "POST" })
     const next = [...personnel];
     const existing = next[index];
     if (!existing) throw new Error("Personel tidak ditemukan.");
+    if (data.role === "reviewer") {
+      const { error } = await supabaseAdmin.from("reviewers").upsert({ id: existing.id, name: fullName, title: data.title?.trim() || existing.title || null, email: "", active: true });
+      if (error) throw new Error("Reviewer gagal disimpan.");
+      await writePersonnel(supabaseAdmin, next.filter((item) => item.id !== existing.id));
+      return { ok: true };
+    }
     next[index] = { ...existing, fullName, role: data.role, ...(data.title !== undefined ? { title: data.title.trim() } : {}) };
     await writePersonnel(supabaseAdmin, next);
     return { ok: true };
