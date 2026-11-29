@@ -63,44 +63,9 @@ describe("Konfigurasi AI", () => {
     vi.stubEnv("AI_PROVIDER_BASE_URLS", "");
     expect(providerBase("https://router.classai.id/v1/")).toBe("https://router.classai.id/v1");
   });
-  it("menggunakan kunci proyek hanya pada Lovable AI dan menampilkan model chat", async () => {
-    vi.stubEnv("LOVABLE_API_KEY", "project-test-key");
-    const request = vi.fn().mockImplementation(() =>
-      Promise.resolve(
-        Response.json({
-          data: [
-            { id: "chat", supported_surfaces: ["chat-completions"] },
-            { id: "image", supported_surfaces: ["image-generation"] },
-          ],
-        }),
-      ),
-    );
-    vi.stubGlobal("fetch", request);
-
-    expect(await modelList("https://ai.gateway.lovable.dev/v1", "")).toEqual(["chat"]);
-    expect(request).toHaveBeenLastCalledWith(
-      "https://ai.gateway.lovable.dev/v1/models",
-      expect.objectContaining({
-        redirect: "error",
-        headers: expect.objectContaining({ Authorization: "Bearer project-test-key" }),
-      }),
-    );
-    await modelList("https://router.classai.id/v1", "");
-    expect(request).toHaveBeenLastCalledWith(
-      "https://router.classai.id/v1/models",
-      expect.objectContaining({ headers: { "Content-Type": "application/json" } }),
-    );
-  });
-
-  it("menjelaskan saat kunci proyek Lovable AI belum tersedia", async () => {
-    vi.stubEnv("LOVABLE_API_KEY", "");
-    const request = vi.fn();
-    vi.stubGlobal("fetch", request);
-
-    await expect(modelList("https://ai.gateway.lovable.dev/v1", "")).rejects.toThrow(
-      "Lovable AI belum aktif",
-    );
-    expect(request).not.toHaveBeenCalled();
+  it("tidak lagi menerima alamat Lovable AI pada pengaturan AI", () => {
+    vi.stubEnv("AI_PROVIDER_BASE_URLS", "");
+    expect(() => providerBase("https://ai.gateway.lovable.dev/v1")).toThrow("belum diizinkan");
   });
   it("menolak URL tak dikenal sebelum mengirim kunci", async () => {
     const request = vi.fn();

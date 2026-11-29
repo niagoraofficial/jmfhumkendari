@@ -37,3 +37,4 @@ use the editor.
 - Keep /auth as a compatibility redirect to the canonical sign-in page and share route recovery boundaries across root, router defaults, and loader routes so initial-load failures remain recoverable.
 - Keep /index as a compatibility redirect to / using an escaped file-route name, so older home links never open a missing page.
 - Supply build-only public Cloud connection defaults and validate the resolved browser defines before production builds; hosting may omit VITE variables, and server-only bindings cannot repair a browser bundle without public configuration. Never include privileged keys in these defaults.
+- AI settings accept only external OpenAI-compatible providers with their own keys; Lovable AI was removed at the user's request.

@@ -39,3 +39,4 @@
 - [x] Resolve publishing build blockers: remove invalid bracketed Vite define keys, guard optional config.define, and confirm the latest automatic build succeeds.
 - [x] Reproduce /index returning 404; redirect it to / and verify login plus authenticated mobile workspace reload (60 passing tests, latest build OK).
 - [ ] Confirm the published /index compatibility redirect; deployment requested, hosting still serves the previous 404 at the last check.
+- [x] Remove Lovable AI option from AI settings (button, managed-key fallback, existing provider row).

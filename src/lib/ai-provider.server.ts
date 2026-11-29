@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
-const lovableGatewayBase = "https://ai.gateway.lovable.dev/v1";
-
 const knownBases = [
   "https://api.openai.com/v1",
   "https://api.deepseek.com",
@@ -10,7 +8,6 @@ const knownBases = [
   "https://openrouter.ai/api/v1",
   "https://api.groq.com/openai/v1",
   "https://generativelanguage.googleapis.com/v1beta/openai",
-  lovableGatewayBase,
   "https://partner.api-github.com/v1",
   "https://router.classai.id/v1",
 ];
@@ -27,7 +24,6 @@ const knownAliases = new Map([
     "https://generativelanguage.googleapis.com/v1beta",
     "https://generativelanguage.googleapis.com/v1beta/openai",
   ],
-  ["https://ai.gateway.lovable.dev", lovableGatewayBase],
 ]);
 
 function cleanBase(raw: string) {
@@ -60,13 +56,19 @@ const bucket = "journal-provider-secrets";
 const storage = () => supabaseAdmin.storage.from(bucket);
 async function encryptionKey() {
   const encoded = process.env["AI_PROVIDER_ENCRYPTION_KEY"];
-  let bytes: Uint8Array<ArrayBuffer>;
+  let bytes: Uint8Array<ArrayBuffer> | undefined;
   try {
-    bytes = Uint8Array.from(atob(encoded ?? ""), (c) => c.charCodeAt(0));
-    if (bytes.length !== 32) throw new Error();
+    const decoded = Uint8Array.from(atob(encoded ?? ""), (c) => c.charCodeAt(0));
+    if (decoded.length === 32) bytes = decoded;
   } catch {
+    bytes = undefined;
+  }
+  // Generated project secrets are long random text rather than Base64; derive a 32-byte key from them.
+  if (!bytes && encoded && encoded.length >= 32)
+    bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(encoded)));
+  if (!bytes) {
     throw new Error(
-      "Siapkan AI_PROVIDER_ENCRYPTION_KEY (32 byte acak dalam Base64) di Secrets server.",
+      "Siapkan AI_PROVIDER_ENCRYPTION_KEY di Secrets server.",
     );
   }
   return crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["encrypt", "decrypt"]);
@@ -140,10 +142,7 @@ export async function providerRequest(
   body?: object,
 ) {
   const url = providerBase(base);
-  const requestKey =
-    key || (url === lovableGatewayBase ? process.env["LOVABLE_API_KEY"]?.trim() : "");
-  if (url === lovableGatewayBase && !requestKey)
-    throw new Error("Lovable AI belum aktif di server proyek. Hubungi pengelola aplikasi.");
+  const requestKey = key;
 
   const response = await fetch(url + "/" + route, {
     method: body ? "POST" : "GET",
@@ -181,14 +180,6 @@ export async function modelList(base: string, key: string) {
     .safeParse(await providerRequest(base, key, "models"));
   if (!result.success || !result.data.data.length)
     throw new Error("Endpoint /models belum memberikan daftar model kompatibel OpenAI.");
-  const models =
-    providerBase(base) === lovableGatewayBase
-      ? result.data.data.filter(
-          (model) =>
-            !Array.isArray(model.supported_surfaces) ||
-            model.supported_surfaces.includes("chat-completions"),
-        )
-      : result.data.data;
-  if (!models.length) throw new Error("Gateway belum menyediakan model chat untuk proyek ini.");
+  const models = result.data.data;
   return [...new Set(models.map((model) => model.id))].sort();
 }

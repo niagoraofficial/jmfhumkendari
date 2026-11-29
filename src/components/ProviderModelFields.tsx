@@ -13,10 +13,8 @@ type Props = {
   onBase: (base: string) => void;
   onModel: (model: string) => void;
 };
-const lovableGatewayBase = "https://ai.gateway.lovable.dev/v1";
 
-export function ProviderModelFields({ id, base, apiKey, model, onKey, onBase, onModel }: Props) {
-  const usesManagedGateway = base === lovableGatewayBase && !apiKey;
+export function ProviderModelFields({ id, base, apiKey, model, onKey, onModel }: Props) {
   const [attempt, setAttempt] = useState(0);
   const [typing, setTyping] = useState(false);
   const [result, setResult] = useState<{ models: string[]; message: string }>({
@@ -74,18 +72,6 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onBase, on
   }, [base, apiKey, id, attempt, typing]);
   return (
     <div className="space-y-3 sm:col-span-2">
-      <Button
-        type="button"
-        variant="outline"
-        disabled={usesManagedGateway}
-        onClick={() => {
-          setTyping(false);
-          onKey("");
-          onBase(lovableGatewayBase);
-        }}
-      >
-        Gunakan Lovable AI
-      </Button>
       <Label htmlFor="provider-key">API key</Label>
       <Input
         id="provider-key"
@@ -94,9 +80,7 @@ export function ProviderModelFields({ id, base, apiKey, model, onKey, onBase, on
         spellCheck={false}
         value={apiKey}
         placeholder={
-          usesManagedGateway
-            ? "Lovable AI memakai kunci proyek"
-            : id
+          id
               ? "Kosongkan untuk menggunakan kunci tersimpan"
               : "Masukkan kunci jika diperlukan"
         }
