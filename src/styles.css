@@ -475,3 +475,8 @@
     transition: none !important;
   }
 }
+
+/* Hide the translator's own banner so the page layout stays unchanged. */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
