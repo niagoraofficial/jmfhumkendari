@@ -176,6 +176,16 @@ export const addPersonnel = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await requireAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    if (data.role === "reviewer") {
+      const fullName = data.fullName.trim().replace(/\\s+/g, " ");
+      const { data: existing } = await supabaseAdmin.from("reviewers").select("id").ilike("name", fullName).maybeSingle();
+      const id = existing?.id ?? crypto.randomUUID();
+      const { error } = existing
+        ? await supabaseAdmin.from("reviewers").update({ active: true }).eq("id", id)
+        : await supabaseAdmin.from("reviewers").insert({ id, name: fullName, email: "", active: true });
+      if (error) throw new Error("Reviewer gagal disimpan.");
+      return { id, fullName, role: "reviewer" as const };
+    }
     const personnel = await readPersonnel(supabaseAdmin);
     const normalizedName = data.fullName.trim().replace(/\\s+/g, " ").toLocaleLowerCase("id");
     if (personnel.some((item) =>
