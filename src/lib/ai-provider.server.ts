@@ -159,17 +159,32 @@ export async function providerRequest(
     throw new Error("Penyedia tidak dapat dijangkau atau waktu koneksi habis.");
   });
   if (!response.ok) {
+    const reason = await providerReason(response, requestKey);
+    const detail = reason ? " Pesan penyedia: " + reason : "";
     if ([401, 403].includes(response.status))
-      throw new Error("Penyedia menolak akses. Periksa API key dan izinnya.");
+      throw new Error("Penyedia menolak akses (HTTP " + response.status + ")." + detail);
+    if (response.status === 400 && /api key/i.test(reason))
+      throw new Error("API key tidak valid untuk penyedia ini." + detail);
     throw new Error(
       "Permintaan ke penyedia gagal (HTTP " +
         response.status +
-        "). Periksa Base URL, kuota, atau model.",
+        "). Periksa Base URL, kuota, atau model." +
+        detail,
     );
   }
   return response.json().catch(() => {
     throw new Error("Penyedia mengembalikan respons yang tidak valid.");
   });
+}
+async function providerReason(response: Response, key: string) {
+  const text = await response.text().catch(() => "");
+  let message = text;
+  try {
+    const parsed = JSON.parse(text);
+    const root = Array.isArray(parsed) ? parsed[0] : parsed;
+    message = root?.error?.message ?? root?.message ?? text;
+  } catch {}
+  return String(message).split(key).join("***").replace(/\s+/g, " ").trim().slice(0, 240);
 }
 export async function modelList(base: string, key: string) {
   const result = z

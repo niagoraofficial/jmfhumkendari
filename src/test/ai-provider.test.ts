@@ -89,7 +89,7 @@ describe("Konfigurasi AI", () => {
   it("merahasiakan isi pesan kesalahan penyedia", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("secret-test", { status: 401 })));
     await expect(modelList("https://api.openai.com/v1", "test-only")).rejects.toThrow(
-      "Penyedia menolak akses.",
+      "Penyedia menolak akses",
     );
   });
   it("mengenkripsi kunci dan mengikatnya ke alamat penyedia", async () => {
