@@ -18,6 +18,6 @@
 - [x] Use the provided Logo KoP file in the journal upload and watermark flow.
 - [x] Polish desktop workspace and document-preview appearance.
 - [x] Center the letterhead text on the page while keeping the logo modest and left-placed.
-- [ ] Confirm signed-in mobile layout; the current account cannot be matched after the preview session expired.
+- [x] Confirm signed-in mobile workspace opens without horizontal overflow using a verified test session.
 - [x] Repair and verify first-open session handling, direct workspace access, sign-in URLs, and recoverable route errors.
-- [ ] Diagnose the remaining load-error screen reported at / in the user's live preview and verify recovery.
+- [x] Check the remaining load-error report at /: the responding live preview now shows sign-in; verify signed-in reloads and recovery after interrupted auth requests.
