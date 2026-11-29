@@ -143,6 +143,7 @@ export async function providerRequest(
 ) {
   const url = providerBase(base);
   const requestKey = key;
+  if (!requestKey) throw new Error("API key belum diisi. Masukkan API key penyedia terlebih dahulu.");
 
   const response = await fetch(url + "/" + route, {
     method: body ? "POST" : "GET",
