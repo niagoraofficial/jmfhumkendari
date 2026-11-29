@@ -20,4 +20,4 @@
 - [x] Center the letterhead text on the page while keeping the logo modest and left-placed.
 - [x] Confirm signed-in mobile workspace opens without horizontal overflow using a verified test session.
 - [x] Repair and verify first-open session handling, direct workspace access, sign-in URLs, and recoverable route errors.
-- [x] Check the remaining load-error report at /: the responding live preview now shows sign-in; verify signed-in reloads and recovery after interrupted auth requests.
+- [x] Recheck the recurring load error: the preview server had restarted; after refresh, signed-in workspace and all six public/protected route cases loaded or recovered correctly.
