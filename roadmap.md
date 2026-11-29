@@ -35,5 +35,7 @@
 - [x] Make the sign-in page the site home: opening the site always shows login first even when an old session exists, with a button to enter the workspace.
 - [x] Repair the missing backend connection variables reported in the browser console.
 - [x] Rebind Cloud configuration, include verified public connection defaults in production builds, prevent missing browser configuration, and verify home/workspace loading with a real test session (three reloads, 59 passing tests).
-- [ ] Republish the repaired configuration to the custom-domain site; approved and requested, awaiting the hosting deployment and live verification.
+- [x] Republish the repaired Cloud configuration to the custom-domain site; live / now returns the login page without configuration errors.
 - [x] Resolve publishing build blockers: remove invalid bracketed Vite define keys, guard optional config.define, and confirm the latest automatic build succeeds.
+- [x] Reproduce /index returning 404; redirect it to / and verify login plus authenticated mobile workspace reload (60 passing tests, latest build OK).
+- [ ] Confirm the published /index compatibility redirect; deployment requested, hosting still serves the previous 404 at the last check.

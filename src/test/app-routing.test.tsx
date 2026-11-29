@@ -20,6 +20,11 @@ describe("App routing", () => {
     expect(router.matchRoutes("/auth").at(-1)?.routeId).toBe("/auth");
   });
 
+  it("keeps /index available as a home compatibility address", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/index").at(-1)?.routeId).toBe("/index");
+  });
+
   it("matches direct workspace opens under the protected layout", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const ids = router.matchRoutes("/workspace").map((match) => match.routeId);
