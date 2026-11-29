@@ -27,3 +27,7 @@
 - [x] Keep “Sulawesi Tenggara” together on one letterhead line.
 - [x] Keep the LoA affiliation row below the author name in preview and exported documents.
 - [x] Show the LoA title as “Surat Penerimaan Artikel” with “Letter of Acceptance” beneath it in preview, print, and export.
+- [x] Verify an affiliation field for every author in the add/edit article form and saved article data.
+- [x] Verify each author's affiliation appears in the LoA preview and export.
+- [x] Confirm Lovable Database is enabled and connected for this project.
+- [x] Remove the favicon file and its root metadata reference.

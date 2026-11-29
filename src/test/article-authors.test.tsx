@@ -26,6 +26,30 @@ it("menambahkan penulis dan memindahkan korespondensi tanpa mengubah urutan", ()
   expect(within(getByRole("group", { name: "Penulis artikel" })).getByRole("radio")).toBeChecked();
 });
 
+it("menyediakan dan menyimpan isian afiliasi untuk setiap penulis", () => {
+  function Form() {
+    const [authors, setAuthors] = useState(() =>
+      authorDrafts([
+        { name: "Penulis pertama", affiliation: "Fakultas Hukum UMK" },
+        { name: "Penulis kedua", affiliation: "Fakultas Hukum UNHAS" },
+      ]),
+    );
+    return <ArticleAuthorFields authors={authors} onChange={setAuthors} />;
+  }
+
+  const { getAllByLabelText, getByRole } = render(<Form />);
+  const fields = getAllByLabelText("Afiliasi");
+  expect(fields).toHaveLength(2);
+  expect(fields[0]).toHaveValue("Fakultas Hukum UMK");
+  expect(fields[1]).toHaveValue("Fakultas Hukum UNHAS");
+
+  fireEvent.change(fields[1]!, { target: { value: "Fakultas Hukum UHO" } });
+  expect(getAllByLabelText("Afiliasi")[1]).toHaveValue("Fakultas Hukum UHO");
+
+  fireEvent.click(getByRole("button", { name: "Tambah penulis" }));
+  expect(getAllByLabelText("Afiliasi")).toHaveLength(3);
+});
+
 it("memilih kontak korespondensi dan mempertahankan data penulis lama", () => {
   const authors = [
     { name: "Penulis pertama", email: "pertama@example.com", orcid: "0000" },

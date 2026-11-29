@@ -5,6 +5,7 @@ import {
   ManualTemplateDocument,
   manualTemplateFields,
 } from "@/components/ManualTemplateDocument";
+import { LoaExportLetter } from "@/components/LoaExportLetter";
 
 describe("Template dokumen manual", () => {
   it.each([
@@ -62,6 +63,39 @@ it("menyertakan baris afiliasi setelah nama penulis pada LoA, baik kosong maupun
     />,
   );
   expect(getByText("Fakultas Hukum UMK")).toBeInTheDocument();
+});
+
+it("menampilkan afiliasi masing-masing penulis pada dokumen LoA", () => {
+  const { getByRole } = render(
+    <LoaExportLetter
+      number="001/LOA/UMK/2026"
+      journal="Jurnal Uji"
+      title="Artikel dengan dua penulis"
+      addressee="Penulis Pertama"
+      authors="Penulis Pertama; Penulis Kedua"
+      authorDetails={[
+        { name: "Penulis Pertama", affiliation: "Fakultas Hukum UMK" },
+        { name: "Penulis Kedua", affiliation: "Fakultas Hukum UHO" },
+      ]}
+      affiliations=""
+      volume="1"
+      issue="1"
+      doi=""
+    />,
+  );
+
+  const table = getByRole("table", { name: "Identitas artikel" });
+  expect(within(table).getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual([
+    "Judul Artikel",
+    "Nama Penulis 1",
+    "Afiliasi 1",
+    "Nama Penulis 2",
+    "Afiliasi 2",
+  ]);
+  expect(within(table).getByRole("rowheader", { name: "Afiliasi 1" }).closest("tr"))
+    .toHaveTextContent("Fakultas Hukum UMK");
+  expect(within(table).getByRole("rowheader", { name: "Afiliasi 2" }).closest("tr"))
+    .toHaveTextContent("Fakultas Hukum UHO");
 });
 
 it("menampilkan pertanyaan tersimpan dan kolom penilaian pada template LoA", () => {
